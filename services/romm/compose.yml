@@ -11,6 +11,7 @@ services:
             - DB_USER=romm-user
             - DB_PASSWD=${ROMM_DB_PASSWD:?ROMM_DB_PASSWD must be set}
             - ROMM_AUTH_SECRET_KEY=${ROMM_AUTH_SECRET_KEY:?ROMM_AUTH_SECRET_KEY must be set}
+            - ROM_CONVERTO_ENABLED=true
             - HASHEOUS_API_ENABLED=true
             - SCREENSCRAPER_USER=${SCREENSCRAPER_USER:?SCREENSCRAPER_USER must be set}
             - SCREENSCRAPER_PASSWORD=${SCREENSCRAPER_PASSWORD:?SCREENSCRAPER_PASSWORD must be set}
