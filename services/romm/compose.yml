@@ -4,6 +4,7 @@ services:
         image: rommapp/romm:5.0.0
         container_name: romm
         restart: unless-stopped
+        network_mode: service:tailscale-romm
         environment:
             - DB_HOST=romm-db
             - DB_NAME=romm
