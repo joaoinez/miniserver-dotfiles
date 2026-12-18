@@ -20,7 +20,7 @@ services:
         ports:
             - 80:8080
         depends_on:
-            tailscale-dashy:
+            tailscale-romm:
                 condition: service_started
             romm-db:
                 condition: service_healthy
