@@ -12,6 +12,8 @@ services:
             - DB_PASSWD=${ROMM_DB_PASSWD:?ROMM_DB_PASSWD must be set}
             - ROMM_AUTH_SECRET_KEY=${ROMM_AUTH_SECRET_KEY:?ROMM_AUTH_SECRET_KEY must be set}
             - HASHEOUS_API_ENABLED=true
+            - SCREENSCRAPER_USER=${SCREENSCRAPER_USER:?SCREENSCRAPER_USER must be set}
+            - SCREENSCRAPER_PASSWORD=${SCREENSCRAPER_PASSWORD:?SCREENSCRAPER_PASSWORD must be set}
         volumes:
             - romm_resources:/romm/resources
             - romm_redis_data:/redis-data
