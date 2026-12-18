@@ -1,0 +1,69 @@
+---
+services:
+    romm:
+        image: rommapp/romm:5.0.0
+        container_name: romm
+        restart: unless-stopped
+        environment:
+            - DB_HOST=romm-db
+            - DB_NAME=romm
+            - DB_USER=romm-user
+            - DB_PASSWD=${ROMM_DB_PASSWD:?ROMM_DB_PASSWD must be set}
+            - ROMM_AUTH_SECRET_KEY=${ROMM_AUTH_SECRET_KEY:?ROMM_AUTH_SECRET_KEY must be set}
+            - HASHEOUS_API_ENABLED=true
+        volumes:
+            - romm_resources:/romm/resources
+            - romm_redis_data:/redis-data
+            - ~/Retro:/romm/library
+            - ~/Retro/romm/assets:/romm/assets 
+            - ./config:/romm/config
+        ports:
+            - 80:8080
+        depends_on:
+            romm-db:
+                condition: service_healthy
+                restart: true
+            tailscale-dashy:
+
+    romm-db:
+        image: mariadb:11
+        container_name: romm-db
+        restart: unless-stopped
+        environment:
+            - MARIADB_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD:?MARIADB_ROOT_PASSWORD must be set} 
+            - MARIADB_DATABASE=romm
+            - MARIADB_USER=romm-user
+            - MARIADB_PASSWORD=${ROMM_DB_PASSWD:?ROMM_DB_PASSWD must be set}
+        volumes:
+            - mysql_data:/var/lib/mysql
+        healthcheck:
+            test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+            start_period: 30s
+            start_interval: 10s
+            interval: 10s
+            timeout: 5s
+            retries: 5
+
+  tailscale-romm:
+    image: tailscale/tailscale:v1.102.5
+    container_name: ts-romm
+    hostname: romm
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY:?TS_AUTHKEY must be set}
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=false
+      - TS_SERVE_CONFIG=/config/ts-serve-config.json
+    volumes:
+      - tailscale-state:/var/lib/tailscale
+      - /dev/net/tun:/dev/net/tun
+      - ./:/config:ro
+    cap_add:
+      - NET_ADMIN
+    restart: unless-stopped
+
+volumes:
+    tailscale-state:
+    mysql_data:
+    romm_resources:
+    romm_redis_data:
+
