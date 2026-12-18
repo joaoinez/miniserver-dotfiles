@@ -5,10 +5,10 @@
     }
   },
   "Web": {
-    "wakapi.sphynx-ule.ts.net:443": {
+    "romm.sphynx-ule.ts.net:443": {
       "Handlers": {
         "/": {
-          "Proxy": "http://127.0.0.1"
+          "Proxy": "http://127.0.0.1:80"
         }
       }
     }
